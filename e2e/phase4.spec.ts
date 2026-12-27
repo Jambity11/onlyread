@@ -208,11 +208,7 @@ test('Escape closes each Security panel and returns focus to its toggle', async 
     await options.keyboard.press('Enter');
     await expect(panel).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    if (which === 'pin') {
-      const pinInput = options.locator('#pin-new');
-      await pinInput.focus();
-      await expect(pinInput).toBeFocused();
-    }
+    if (which === 'pin') await expect(options.locator('#pin-new')).toBeFocused();
     await options.keyboard.press('Escape');
     await expect(panel).toBeHidden();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');

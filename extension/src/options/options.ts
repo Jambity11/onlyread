@@ -677,8 +677,12 @@ function setPanel(which: 'when' | 'pin', open: boolean): void {
   const toggle = $(`${which}-toggle`);
   panel.hidden = !open;
   toggle.setAttribute('aria-expanded', String(open));
-  if (open) { toggle.textContent = 'Cancel'; toggle.classList.remove('primary'); panel.querySelector<HTMLInputElement>('input:not([type=hidden])')?.focus(); }
-  else if (which === 'when') toggle.textContent = 'Change';
+  if (open) {
+    toggle.textContent = 'Cancel';
+    toggle.classList.remove('primary');
+    // On first setup, the current PIN input is inside a hidden field.
+    panel.querySelector<HTMLInputElement>('input:not([type=hidden], [hidden], [hidden] *)')?.focus();
+  } else if (which === 'when') toggle.textContent = 'Change';
   else { renderPin(); }
 }
 for (const which of ['when', 'pin'] as const) {
